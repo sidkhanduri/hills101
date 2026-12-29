@@ -8,6 +8,9 @@
 (function () {
   "use strict";
 
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = "acea5a10-169c-44fb-b365-fa5145d91807";
+
   window.HILLS101_CONTACTS = {
     mainOffice: "121/Gadh Vihar, Phase 2, Mokhampur, Dehradun, Uttarakhand, 248001",
     localOffice: "43/Lane 6, New Garhwal Colony, Balawala, Dehradun, Uttarakhand, India 248001",
@@ -50,6 +53,52 @@
     }, 4500);
   }
   window.showToast = showToast;
+
+  async function submitEnquiry(form, subject, message) {
+    if (form.dataset.submitting === "true") return false;
+    form.dataset.submitting = "true";
+
+    const submitButton = form.querySelector('[type="submit"]');
+    const originalLabel = submitButton ? submitButton.textContent : "";
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+    }
+
+    try {
+      const formData = new FormData(form);
+      formData.set("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.set("subject", subject);
+      formData.set("from_name", "Hills101 Website");
+      formData.set("message", message);
+      formData.set("botcheck", formData.get("botcheck") || "");
+
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        console.error("Web3Forms rejected the enquiry.", {
+          status: response.status,
+          message: result.message
+        });
+        showToast(result.message || "Your enquiry could not be sent. Please try again or call us.");
+        return false;
+      }
+      return true;
+    } catch (error) {
+      console.error("Unable to submit the enquiry to Web3Forms.", error);
+      showToast("We couldn't connect to the enquiry service. Please try again or call us.");
+      return false;
+    } finally {
+      form.dataset.submitting = "false";
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalLabel;
+      }
+    }
+  }
 
   /* ------------------------------------------------------------------------
      Sticky header scroll transition
@@ -280,6 +329,7 @@
           </button>
         </div>
         <form id="enquiryForm" novalidate>
+          <input type="checkbox" name="botcheck" style="display:none">
           <div class="form-group">
             <label class="form-label" for="enqPackage">Selected Package</label>
             <input class="form-control" type="text" id="enqPackage" name="package" value="General Enquiry">
@@ -384,7 +434,7 @@
       });
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fields = Array.from(form.querySelectorAll("input[required], textarea[required]"));
       const valid = fields.every(validateField);
@@ -393,6 +443,15 @@
         return;
       }
       const pkg = pkgInput.value.trim() || "your selected trip";
+      const travellers = form.querySelector("#enqTravellers").value.trim() || "Not provided";
+      const notes = form.querySelector("#enqMessage").value.trim() || "Not provided";
+      const message = [
+        `Package: ${pkg}`,
+        `Travellers: ${travellers}`,
+        `Preferred dates and notes: ${notes}`
+      ].join("\n");
+      const sent = await submitEnquiry(form, `Hills101 enquiry - ${pkg}`, message);
+      if (!sent) return;
       form.reset();
       pkgInput.value = "General Enquiry";
       closeEnquiry();
@@ -414,7 +473,7 @@
       });
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fields = Array.from(form.querySelectorAll("input[required], textarea[required]"));
       const valid = fields.every(validateField);
@@ -422,6 +481,10 @@
         showToast("Please complete all required fields correctly.");
         return;
       }
+      const interest = form.querySelector('[name="interest"]').value;
+      const message = form.querySelector("#cntMessage").value.trim();
+      const sent = await submitEnquiry(form, `Hills101 website enquiry - ${interest}`, message);
+      if (!sent) return;
       form.reset();
       showToast("Thanks for contacting Hills101! Our Dehradun team will reply shortly.", "success");
     });
