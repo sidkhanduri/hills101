@@ -16,7 +16,7 @@
     localOffice: "43/Lane 6, New Garhwal Colony, Balawala, Dehradun, Uttarakhand, India 248001",
     emails: ["info@hills101.com", "hills101@gmail.com"],
     phonesPrimary: ["+917017124691", "+917906077339"],
-    phonesPackage: ["+917895297919", "+917906077339"],
+    phonesPackage: ["+917906077339"],
     socials: {
       youtube: "https://www.youtube.com/results?search_query=HILLS101+UTTARAKHAND",
       instagram: "https://www.instagram.com/",
