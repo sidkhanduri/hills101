@@ -1102,7 +1102,7 @@ p {
   justify-content: center;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
-.exp-card__icon img {
+.exp-card__icon svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
