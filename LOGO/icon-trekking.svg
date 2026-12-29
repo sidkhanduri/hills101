@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Trekking icon">
+  <!-- Secondary distant ridge -->
+  <path d="M35 46L46.5 26L58 46" stroke="#162a22" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+  <!-- Primary Himalayan summit -->
+  <path d="M6 48L25.5 16L45 48H6Z" fill="#f6e9e1" stroke="#162a22" stroke-width="3.4" stroke-linejoin="round"/>
+  <!-- Snow cap highlight -->
+  <path d="M25.5 16L20.5 25L24.5 23.2L27.5 26.5L31 24.5L25.5 16Z" fill="#162a22"/>
+  <!-- Winding alpine trail -->
+  <path d="M21 48C21 43.2 28.5 42.5 27.5 38.2C26.7 34.8 22 33.8 24.5 30" stroke="#c5612c" stroke-width="3" stroke-linecap="round"/>
+  <!-- Summit pennant -->
+  <path d="M25.5 16V8" stroke="#c5612c" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M25.5 8.5L35 12L25.5 15.5V8.5Z" fill="#c5612c"/>
+  <!-- Base horizon line -->
+  <path d="M5 48H59" stroke="#162a22" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

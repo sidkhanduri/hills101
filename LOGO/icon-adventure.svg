@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Adventure icon">
+  <!-- Compass outer ring -->
+  <circle cx="32" cy="32" r="23" fill="#f6e9e1" stroke="#162a22" stroke-width="3.2"/>
+  <!-- Cardinal ticks -->
+  <path d="M32 12V16.5M32 47.5V52M12 32H16.5M47.5 32H52" stroke="#162a22" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- North/South dynamic needle -->
+  <path d="M40.5 23.5L35 35L23.5 40.5L29 29L40.5 23.5Z" stroke="#162a22" stroke-width="2.6" stroke-linejoin="round" fill="#ffffff"/>
+  <!-- Terracotta north pointer -->
+  <path d="M40.5 23.5L35 35L29 29L40.5 23.5Z" fill="#c5612c"/>
+  <!-- Center pivot pin -->
+  <circle cx="32" cy="32" r="2.6" fill="#162a22"/>
+  <!-- Crisp lower wave accent -->
+  <path d="M20 43.5C23 41.2 26 41.2 29 43.5C32 45.8 35 45.8 38 43.5C40.2 41.8 42.2 41.8 44 43" stroke="#c5612c" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+</svg>
